@@ -465,7 +465,7 @@ export class Game {
     const roadLeft = wallWidth;
     const roadRight = width - wallWidth;
     const roadWidth = roadRight - roadLeft;
-    const isLevel2 = false;
+    const isLevel2 = this.currentLevel === 2;
 
     // Road base gradient
     const roadGrad = ctx.createLinearGradient(roadLeft, 0, roadRight, 0);
