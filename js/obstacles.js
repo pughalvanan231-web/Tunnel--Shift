@@ -225,7 +225,7 @@ export class ObstacleManager {
 
   triggerWarning(label, onHazardWarning) {
     this.warningLabel = label;
-    this.warningBannerTimer = 0;
+    this.warningBannerTimer = 1.1;
     if (onHazardWarning) {
       onHazardWarning(label);
     }
