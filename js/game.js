@@ -177,7 +177,7 @@ export class Game {
     this.audio.unlock();
     this.resetRun(this.currentLevel);
     if (this.currentLevel === 2) {
-      this.transitionTimer = 0;
+      this.transitionTimer = 1.25;
     }
     this.setState(GAME_STATES.PLAYING);
   }
@@ -465,7 +465,7 @@ export class Game {
     const roadLeft = wallWidth;
     const roadRight = width - wallWidth;
     const roadWidth = roadRight - roadLeft;
-    const isLevel2 = this.currentLevel === 2;
+    const isLevel2 = false;
 
     // Road base gradient
     const roadGrad = ctx.createLinearGradient(roadLeft, 0, roadRight, 0);
