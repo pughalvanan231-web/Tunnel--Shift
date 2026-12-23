@@ -3,6 +3,7 @@ import { Player } from "./player.js";
 import { ObstacleManager } from "./obstacles.js";
 import { checkPlayerObstacleCollision } from "./collision.js";
 import { HUD } from "./hud.js";
+import { SoundEngine } from "./audio.js";
 
 /**
  * Core game engine for TUNNEL SHIFT (G0058) — Phase 2 (Levels 1 & 2).
@@ -176,7 +177,7 @@ export class Game {
     this.audio.unlock();
     this.resetRun(this.currentLevel);
     if (this.currentLevel === 2) {
-      this.transitionTimer = 1.25;
+      this.transitionTimer = 0;
     }
     this.setState(GAME_STATES.PLAYING);
   }
