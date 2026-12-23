@@ -5,7 +5,7 @@ import { GAME_CONFIG, getLaneCenterX } from "./levels.js";
  */
 export class Player {
   constructor() {
-    this.width = 56;
+    this.width = 58;
     this.height = 98;
     this.y = GAME_CONFIG.logicalHeight - 135;
     this.reset();
