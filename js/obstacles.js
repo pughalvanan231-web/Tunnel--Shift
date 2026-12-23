@@ -208,7 +208,7 @@ export class ObstacleManager {
     const roll = Math.random();
     if (roll < 0.42) {
       this.obstacles.push(new Obstacle(lane, "static"));
-    } else if (roll < 1.0) {
+    } else if (roll < 0.74) {
       this.obstacles.push(new Obstacle(lane, "moving"));
       this.triggerWarning("MOVING BARRIER", onHazardWarning);
     } else if (this.obstacles.length === 0) {
@@ -225,7 +225,7 @@ export class ObstacleManager {
 
   triggerWarning(label, onHazardWarning) {
     this.warningLabel = label;
-    this.warningBannerTimer = 1.1;
+    this.warningBannerTimer = 0;
     if (onHazardWarning) {
       onHazardWarning(label);
     }
