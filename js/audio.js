@@ -157,4 +157,38 @@ export class SoundEngine {
     osc.stop(now + 0.17);
   }
 
+  playLevelComplete() {
+    if (this.muted || !this.ctx) return;
+    const notes = [440, 554.37, 659.25, 880];
+    this.playArpeggio(notes, 0.09, 0.12);
+  }
+
+  playVictory() {
+    if (this.muted || !this.ctx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    this.playArpeggio(notes, 0.085, 0.14);
+  }
+
+  playGameOver() {
+    if (this.muted || !this.ctx) return;
+    const notes = [330, 261.63, 196, 130.81];
+    this.playArpeggio(notes, 0.12, 0.14, "sawtooth");
+  }
+
+  playArpeggio(freqs, stepSec, durationSec, type = "triangle") {
+    const now = this.ctx.currentTime;
+    freqs.forEach((freq, idx) => {
+      const t = now + idx * stepSec;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.11, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + durationSec);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + durationSec + 0.02);
+    });
+  }
 }
