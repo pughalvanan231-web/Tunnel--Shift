@@ -15,8 +15,12 @@ const overlays = {
 };
 
 function syncUI(state, stats) {
+  const activeEl = document.activeElement;
   for (const [key, element] of Object.entries(overlays)) {
     const isActive = key === state;
+    if (!isActive && activeEl && element.contains(activeEl) && typeof activeEl.blur === "function") {
+      activeEl.blur();
+    }
     element.classList.toggle("active", isActive);
     element.setAttribute("aria-hidden", String(!isActive));
   }
